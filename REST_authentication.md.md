@@ -1,0 +1,20 @@
+# **REST_authentication**
+
+>
+安全认证
+>
+
+### 目前 `Authorization` 的申请,通过 用户中心->API管理->创建密钥 来申请.
+
+### **`重要提示：用户名,密码与账号安全紧密相关，无论何时都请勿向其它人透露。`**
+
+1. 填写`备注`和`绑定IP`来申请`访问密钥 Access Key`.
+2. 限制频率,每分钟限制请求次数为`600`次.
+3. 未绑定IP地址的 Access Key 有效期为`90天`,绑定IP地址的 Access Key 有效期为 `365天`,过期的token将不可使用,请重新申请.
+4. 请求时 Authorization 为 `Bearer Access Key`.
+
+### 返回token参考
+
+```
+ eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6ImFmNGNiOWU2OGFmYWNhMTYwZDUxNjI2YTYwNmJkZDRmMDFlYzJjYWQ4MTZhMDdhYWJiMDgzMTc5YmJiMjZhY2Q0ODE4ODNkNTVhNDM5NjA0In0.eyJhdWQiOiIyIiwianRpIjoiYWY0Y2I5ZTY4YWZhY2ExNjBkNTE2MjZhNjA2YmRkNGYwMWVjMmNhZDgxNmEwN2FhYmIwODMxNzliYmIyNmFjZDQ4MTg4M2Q1NWE0Mzk2MDQiLCJpYXQiOjE1MzE0NzY5MjIsIm5iZiI6MTUzMTQ3NjkyMiwiZXhwIjoxNTM0MDY4OTIyLCJzdWIiOiI0MjIiLCJzY29wZXMiOltdfQ.eIf_gdz7afKlkje7hBYK0iU7m43O4lM3X5rRT7e9acwUeIbiSRQb1TsRePpiEjO0suwVKNkupkYmRFOR1u_gxkwPFonxjOS88DKjJcUnI7TovJ9GN1rNglM4qq59H7-omznV6xERqU6Sg80nqkC2KWTSdus9Qps1iD0rf0aQIOPqRHXRJsV5Tf0LGVV8AL3ZaqJKUKfY6TejgDi7Cz4oNyyV9XsLgOu1lQ44sfsc8q94IWOMgmab4SYwSmnEI3iN54POeFkkPhVQaAg3Wj-8uKNyNI0EHA1MzGBBPllV9Vxt3ZxSe7qjBg8ofHd-XNPyVNOqoKkGxa-kgh6y0VmTDHMctNI_lUK4-riKp4bTJNEdaBod_7jXM2ADjUhIVpEwV1Ie8XkmEW4fkldSg7a7buHpbKz53DjYPq0gy3iFeGv3C2NVReyagjBpqzEkPph6_Br3kJxLTDHu-vxDdA316vlF2YaBon-634SDIrOSR0iWXPJ2QHSSljgy2WPMYSCck4uOXnt-Mip_349WzO9qhKNDSrAA4fNxKYoS-64hYzEPCjh7_lj9NGqFC46Ba6r0sQGrEX7VbjvQrRYf5elUmmd2NwUrPwsKk0T3XGzsnN7yOl0-UIfHmsoSxiMfDBe7DY42M6xq4BWetk0bH7vohq0T-fEIC5mCJVXMlRP1111
+```
