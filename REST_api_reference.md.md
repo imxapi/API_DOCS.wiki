@@ -23,8 +23,6 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | 市场行情   | <a href="#api/v1/getLatestPrice">`GET` api/v1/getLatestPrice</a> |获取指定币种的最新成交价 |  ✔ |
 | 市场行情   | <a href="#api/v1/transactionRate">`GET` api/v1/transactionRate</a> |币对费率 |  ✖ |
 | 交易品种信息   | <a href="#api/v1/currencyList">`GET` api/v1/currencyList</a> | 在用币种列表|  ✖ |
-| 用户信息   | <a href="#api/v1/currencyBalance">`GET` api/v1/currencyBalance</a> | 获取用户指定币种的余额信息 |  ✔ |
-| 用户信息   | <a href="#api/v1/userinfo">`GET` api/v1/userinfo</a> | 获取登录的用户信息|  ✔ |
 | 交易   | <a href="#api/v1/transaction/limit">`POST` api/v1/transaction/limit</a> | 限价交易|  ✔ |
 | 交易   | <a href="#api/v1/transaction/now">`POST` api/v1/transaction/now</a> | 市价交易|  ✔ |
 | 交易   | <a href="#api/v1/transaction/back">`POST` api/v1/transaction/back</a> | 撤单|  ✔ |
@@ -344,99 +342,6 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
     ]
 }
 
-```
-
-### <a name="api/v1/currencyBalance">`GET` `获取用户指定币种的余额信息` api/v1/currencyBalance </a>
-
-- 请求参数:
-
-| 字段	|类型	|描述 | 取值范围 |
-| -------- | -------- |-------- |-------- |
-|`Header` Authorization	| String	| Bearer token| 必传 |
-|currency_id	| Number	| 币对ID| 必传 |
-
-- 返回参数:
-
-| 字段	|类型	|描述 |
-| -------- | -------- |-------- |
-| balance | DECIMAL | 可用余额 |
-| lock_balance | DECIMAL | 冻结资金 |
-| balance_total | DECIMAL | 钱包总额 |
-| fee | DECIMAL | 提币手续费 |
-| currency | Object | 币种信息 |
-
-- 返回json:
-
-```json
-{
-    "status": {
-        "code": 200,
-        "message": "success"
-    },
-    "data": {
-        "balance": "848960.382447940000000000",
-        "lock_balance": "649999.499905000000000000",
-        "currency_id": 1,
-        "balance_total": "1498959.882352940000000000",
-        "currency": {
-            "id": 1,
-            "fee": "1.000000000000000000",
-            "limit_max_count": "1.000000000000000000",
-            "limit_min_count": "1.000000000000000000",
-            "displayNum": 8,
-            "min_deposit_count": "10.000000",
-            "eid": "74v9je"
-        }
-    }
-}
-```
-
-### <a name="api/v1/userinfo">`GET` `获取登录的用户信息` api/v1/userinfo </a>
-
-- 请求参数:
-
-| 字段	|类型	|描述 | 取值范围 |
-| -------- | -------- |-------- |-------- |
-|`Header` Authorization	| String	| Bearer token| 必传 |
-
-- 返回参数:
-
-| 字段	|类型	|描述 |
-| -------- | -------- |-------- |
-| name | String | 用户名|
-| email | String | 邮箱|
-| mobile | String | 手机|
-| country_id | Numeric | 国家ID|
-| status | Numeric | 用户状态`(已认证:1 未认证:0)`|
-| email_status | Numeric | 邮箱状态`(开启验证:2 已激活:1 未激活:0)` |
-| mobile_status | Numeric | 手机状态`(开启验证:2 已激活:1 未激活:0)` |
-| google_status | Numeric | 谷歌验证器状态`(开启验证:2 已激活:1 未激活:0)` |
-| pay_password_status | BOOL | 支付密码状态 |
-| created_at | Date | 创建时间 |
-| updated_at | Date | 更新时间 |
-
-- 返回json:
-
-```json
-{
-    "status": {
-        "code": 200,
-        "message": "success"
-    },
-    "data": {
-        "name": "182xxxxxxx",
-        "email": "xxxxx@gmail.com",
-        "mobile": "182xxxxxxx",
-        "country_id": 1,
-        "status": 0,
-        "email_status": 0,
-        "mobile_status": 0,
-        "google_status": 0,
-        "pay_password_status": false,
-        "created_at": "2018-03-11 04:39:26",
-        "updated_at": "2018-03-11 04:39:26"
-    }
-}
 ```
 
 ### <a name="api/v1/transaction/limit">`POST` `限价交易` api/v1/transaction/limit </a>
