@@ -23,7 +23,6 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | 市场行情   | <a href="#api/v1/getLatestPrice">`GET` api/v1/getLatestPrice</a> |获取指定币种的最新成交价 |  ✔ |
 | 市场行情   | <a href="#api/v1/transactionRate">`GET` api/v1/transactionRate</a> |币对费率 |  ✖ |
 | 交易品种信息   | <a href="#api/v1/currencyList">`GET` api/v1/currencyList</a> | 在用币种列表|  ✖ |
-| 用户信息   | <a href="#api/v1/recharge">`GET` api/v1/recharge</a> | 指定币种的历史地址 |  ✔ |
 | 用户信息   | <a href="#api/v1/currencyBalance">`GET` api/v1/currencyBalance</a> | 获取用户指定币种的余额信息 |  ✔ |
 | 用户信息   | <a href="#api/v1/userinfo">`GET` api/v1/userinfo</a> | 获取登录的用户信息|  ✔ |
 | 交易   | <a href="#api/v1/transaction/limit">`POST` api/v1/transaction/limit</a> | 限价交易|  ✔ |
