@@ -23,6 +23,7 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | 市场行情   | <a href="#api/v1/getLatestPrice">`GET` api/v1/getLatestPrice</a> |获取指定币种的最新成交价 |  ✔ |
 | 市场行情   | <a href="#api/v1/transactionRate">`GET` api/v1/transactionRate</a> |币对费率 |  ✖ |
 | 交易品种信息   | <a href="#api/v1/currencyList">`GET` api/v1/currencyList</a> | 在用币种列表|  ✖ |
+| 用户信息   | <a href="#api/v1/currencyBalance">`GET` api/v1/currencyBalance</a> | 获取用户指定币种的余额信息 |  ✔ |
 | 交易   | <a href="#api/v1/transaction/limit">`POST` api/v1/transaction/limit</a> | 限价交易|  ✔ |
 | 交易   | <a href="#api/v1/transaction/now">`POST` api/v1/transaction/now</a> | 市价交易|  ✔ |
 | 交易   | <a href="#api/v1/transaction/back">`POST` api/v1/transaction/back</a> | 撤单|  ✔ |
@@ -342,6 +343,51 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
     ]
 }
 
+```
+
+### <a name="api/v1/currencyBalance">`GET` `获取用户指定币种的余额信息` api/v1/currencyBalance </a>
+
+- 请求参数:
+
+| 字段	|类型	|描述 | 取值范围 |
+| -------- | -------- |-------- |-------- |
+|`Header` Authorization	| String	| Bearer token| 必传 |
+|currency_id	| Number	| 币对ID| 必传 |
+
+- 返回参数:
+
+| 字段	|类型	|描述 |
+| -------- | -------- |-------- |
+| balance | DECIMAL | 可用余额 |
+| lock_balance | DECIMAL | 冻结资金 |
+| balance_total | DECIMAL | 钱包总额 |
+| fee | DECIMAL | 提币手续费 |
+| currency | Object | 币种信息 |
+
+- 返回json:
+
+```json
+{
+    "status": {
+        "code": 200,
+        "message": "success"
+    },
+    "data": {
+        "balance": "848960.382447940000000000",
+        "lock_balance": "649999.499905000000000000",
+        "currency_id": 1,
+        "balance_total": "1498959.882352940000000000",
+        "currency": {
+            "id": 1,
+            "fee": "1.000000000000000000",
+            "limit_max_count": "1.000000000000000000",
+            "limit_min_count": "1.000000000000000000",
+            "displayNum": 8,
+            "min_deposit_count": "10.000000",
+            "eid": "74v9je"
+        }
+    }
+}
 ```
 
 ### <a name="api/v1/transaction/limit">`POST` `限价交易` api/v1/transaction/limit </a>
