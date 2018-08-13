@@ -52,7 +52,7 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | matchcoins.matchcoin_id | String | matchcoin_id |
 | matchcoins.price | String | 币种最新价格 |
 | matchcoins.updown | String | 币种升值百分比 |
-| matchcoins.hour24 | String | 币种24小时均价 |
+| matchcoins.hour24 | String | 币种24小时成交量 |
 | matchcoins.high | String | 币种最高价 |
 | matchcoins.low | String | 币种最低价 |
 | matchcoins.count_decimals | String | 币种精度 |
