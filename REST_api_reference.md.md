@@ -30,6 +30,7 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | 委托   | <a href="#api/v1/transaction/current">`GET` api/v1/transaction/current</a> | 当前委托|  ✔ |
 | 委托   | <a href="#api/v1/transaction/history">`GET` api/v1/transaction/history</a> | 历史委托|  ✔ |
 | 委托   | <a href="#api/v1/transaction/info">`GET` api/v1/transaction/info</a> | 获取委托详情|  ✔ |
+| 委托   | <a href="#api/v1/transaction/buy_sell_queue">`GET` api/v1/transaction/buy_sell_queue</a> | 获取买卖盘队列数据 |  ✖ |
 
 ### <a name="api/v1/coin_matching">`GET` `获取所有币对` api/v1/coin_matching </a>
 
@@ -52,7 +53,7 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | matchcoins.matchcoin_id | String | matchcoin_id |
 | matchcoins.price | String | 币种最新价格 |
 | matchcoins.updown | String | 币种升值百分比 |
-| matchcoins.hour24 | String | 币种24小时成交量 |
+| matchcoins.hour24 | String | 币种24小时均价 |
 | matchcoins.high | String | 币种最高价 |
 | matchcoins.low | String | 币种最低价 |
 | matchcoins.count_decimals | String | 币种精度 |
@@ -648,5 +649,52 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 }
 ```
 
+### <a name="api/v1/transaction/buy_sell_queue">`GET` `获取买卖盘队列数据` api/v1/transaction/buy_sell_queue </a>
+
+- 请求参数:
+
+| 字段	|类型	|描述 | 取值范围 | 
+| -------- | -------- |-------- |-------- |
+|matchcoin_id	|Number	 | 委托EID|必传|
+
+- 返回参数:
+
+| 字段	|类型	|描述 |
+| -------- | -------- |-------- |
+| buy_queues | Object | 买盘 |
+| buy_queues.count | Numeric | 买盘数量 |
+| buy_queues.price | Numeric | 价格 |
+| sell_queues | Object | 卖盘 |
+| sell_queues.count | Numeric | 卖盘数量 |
+| sell_queues.price | Numeric | 价格 |
+
+- 返回json:
+
+```json
+{
+  "status": {
+    "code": "200",
+    "message": "success"
+  },
+  "data": {
+    "buy_queues": [
+      {
+        "price": 0.5,
+        "count": 10
+      },
+      {
+        "price": 0.001,
+        "count": 9
+      }
+    ],
+    "sell_queues": [
+      {
+        "price": 2,
+        "count": 1
+      }
+    ]
+  }
+}
+```
 
 
