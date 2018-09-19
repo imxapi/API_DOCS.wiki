@@ -655,7 +655,7 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 
 | 字段	|类型	|描述 | 取值范围 | 
 | -------- | -------- |-------- |-------- |
-|matchcoin_id	|Number	 | 委托EID|必传|
+|matchcoin_id	| Number	| 币对ID |必传|
 
 - 返回参数:
 
