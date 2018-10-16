@@ -543,7 +543,7 @@ Content-Type:application/json
 |matchcoin_id	|Number	 | 币对ID|可选,默认所有|
 |status	|Number	 | 成交类型|可选,默认所有,1:只显示已成交|
 |startdate	|String	 | 开始时间|datetype:4时,必填|
-|enddate	|String	 | 开始时间|datetype:4时,必填|
+|enddate	|String	 | 结束时间|datetype:4时,必填|
 |page	|Number	 | 页码| 默认1|
 |perpage	|Number	 | 每页显示数量| 默认5|
 
