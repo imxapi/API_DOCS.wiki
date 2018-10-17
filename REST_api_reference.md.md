@@ -10,13 +10,6 @@ API Reference
 User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36'
 ``` 
 
-并且添加
-
-```
-X-Requested-With:XMLHttpRequest 
-Content-Type:application/json
-```
-
 >
 接口列表
 >
@@ -26,7 +19,8 @@ Content-Type:application/json
 | 市场行情   | <a href="#api/v1/coin_matching">`GET` api/v1/coin_matching</a> |获取所有币对 |  ✖ |
 | 市场行情   | <a href="#api/v1/kline">`GET` api/v1/kline</a> |获取币对K线 |  ✖ |
 | 市场行情   | <a href="#api/v1/transaction/realtimeDone">`GET` api/v1/transaction/realtimeDone</a> |实时成交数据 |  ✖ |
-| 市场行情   | <a href="#api/v1/ticker">`GET` api/v1/ticker</a> |获取行情|  ✔ |
+| 市场行情   | <a href="#api/v1/ticker">`GET` api/v1/ticker</a> |获取单个币对行情|  ✖ |
+| 市场行情   | <a href="#api/v1/ticker_all">`GET` api/v1/ticker_all</a> |获取所有币对行情|  ✖ |
 | 市场行情   | <a href="#api/v1/getLatestPrice">`GET` api/v1/getLatestPrice</a> |获取指定币种的最新成交价 |  ✔ |
 | 市场行情   | <a href="#api/v1/transactionRate">`GET` api/v1/transactionRate</a> |币对费率 |  ✖ |
 | 交易品种信息   | <a href="#api/v1/currencyList">`GET` api/v1/currencyList</a> | 在用币种列表|  ✖ |
@@ -185,7 +179,7 @@ Content-Type:application/json
 }
 ```
 
-### <a name="api/v1/ticker">`GET` `获取行情` api/v1/ticker </a>
+### <a name="api/v1/ticker">`GET` `获取单个币对行情` api/v1/ticker </a>
 
 - 请求参数:
 
@@ -220,6 +214,43 @@ Content-Type:application/json
         "buy": 0.0009,
         "sell": 0.001
     }
+}
+```
+
+### <a name="api/v1/ticker_all">`GET` `获取所有币对行情` api/v1/ticker_all </a>
+
+- 返回参数:
+
+| 字段	|类型	|描述 |
+| -------- | -------- |-------- |
+| date | Int | 时间戳 |
+| ticker | Object |  |
+| ticker.symbol | String | 币对名称 |
+| ticker.high | String | 最高价 |
+| ticker.last | String | 最新价 |
+| ticker.low | String | 最低价 |
+| ticker.vol | Float | 24小时均价 |
+| ticker.buy | Float | 买价格 |
+| ticker.sell | Float | 卖价格 |
+| ticker.change | Float | 变动价格 |
+
+- 返回json:
+
+```json
+{
+  "date": 1539743949,
+  "ticker": [
+    {
+      "symbol": "eth_usdt",
+      "high": "216.54",
+      "last": "215.65",
+      "low": "211.87",
+      "vol": 12437.03,
+      "buy": 215,
+      "sell": 215.74,
+      "change": 1.17
+    }
+  ]
 }
 ```
 
@@ -703,4 +734,6 @@ Content-Type:application/json
   }
 }
 ```
+
+
 
