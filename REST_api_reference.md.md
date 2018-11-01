@@ -436,10 +436,10 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
 | 字段	|类型	|描述 | 取值范围 |
 | -------- | -------- |-------- |-------- |
 |`Header` Authorization	| String	| Bearer token| 必传 |
-|matchcoin_id	|Number	| 币对ID|
-|type	|String	| 买卖(buy|sell)|
-|price	|Number	| 价格(主币)|
-|count	|Number	| 数量(对币)|
+|matchcoin_id	|Number	| 币对ID|必传|
+|type	|String	| 买卖(buy 或 sell)|必传|
+|price	|Number	| 价格(主币)|必传|
+|count	|Number	| 数量(对币)|必传|
 - 返回参数:
 
 | 字段	|类型	|描述 |
@@ -734,6 +734,5 @@ User-Agent': 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, lik
   }
 }
 ```
-
 
 
